@@ -1,0 +1,23 @@
+# Node.js - Dependencias (¡Esto es lo más importante!)
+node_modules/
+backend/node_modules/
+mobile/node_modules/
+web/node_modules/
+
+# Archivos de entorno y secretos
+.env
+.env.local
+
+# Android (React Native generados)
+mobile/android/app/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+
+# iOS (React Native generados)
+mobile/ios/Pods/
+mobile/ios/build/
+
+# Logs y temporales
+npm-debug.log*
+yarn-error.log*
+.DS_Store

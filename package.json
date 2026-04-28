@@ -1,0 +1,12 @@
+{
+  "name": "proyecto-luis-variara",
+  "version": "1.0.0",
+  "description": "Sistema Full-Stack para el Colegio Luis Variara",
+  "main": "index.js",
+  "scripts": {
+  "start": "concurrently --names \"SERVE,WEB,MOVIL\" --prefix-colors \"magenta,blue,green\" \"cd backend && node index.js\" \"cd web && npm run dev\" \"adb reverse tcp:3000 tcp:3000 && adb reverse tcp:8081 tcp:8081 && cd mobile && npx react-native start --reset-cache\""
+},
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

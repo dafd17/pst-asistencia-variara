@@ -1,0 +1,313 @@
+/* --- CONFIGURACIÓN BASE (RESTABLECIDA) --- */
+:root {
+  --primary: #6200ee;
+  --primary-dark: #3700b3;
+  --secondary: #03dac6;
+  --bg: #f4f7fe;
+  --white: #ffffff;
+  --text-main: #2d3748;
+  --text-muted: #718096;
+  --danger: #ff5252;
+  --warning: #ff9800;
+  --success: #4caf50;
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.08); /* Sombra prolija y profunda */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-main);
+}
+
+/* --- 🔑 SECCIÓN DE LOGIN (RESTAURADO Y CORREGIDO) --- */
+.login-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+}
+
+.login-card {
+  background: white;
+  padding: 50px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-card h1 {
+  color: var(--primary);
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.login-card p {
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-card input {
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  background: #f8f9fa;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.login-card input:focus {
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(98, 0, 238, 0.1);
+}
+
+/* ✅ CORRECCIÓN CRUCIAL: SEPARACIÓN DEL BOTÓN (image_54d522.png) */
+.login-card button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 25px; /* Margen generoso para separar de contraseña */
+}
+
+.login-card button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* --- 🏠 LAYOUT PRINCIPAL Y SIDEBAR (RESTAURADO) --- */
+.app-layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 260px;
+  background: white;
+  padding: 30px 20px;
+  position: fixed;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 15px rgba(0,0,0,0.03);
+  z-index: 100;
+}
+
+.sidebar-brand { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 40px; text-align: center; }
+
+.nav-item {
+  width: 100%; background: none; border: none; padding: 15px 20px;
+  margin-bottom: 8px; border-radius: 12px; text-align: left;
+  cursor: pointer; font-weight: 600; color: var(--text-muted); transition: 0.3s;
+}
+
+.nav-item.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(98, 0, 238, 0.3); }
+
+/* Cerrar Sesión abajo a la izquierda (RESTAURADO) */
+.logout-btn {
+  margin-top: auto;
+  background: #fff5f5; color: #ff5252; border: none; padding: 15px;
+  border-radius: 12px; font-weight: bold; cursor: pointer; transition: 0.3s;
+}
+.logout-btn:hover { background: #ff5252; color: white; }
+
+/* --- 🖼️ VISTA DE CONTENIDO (CON AIRE) --- */
+.main-view {
+  margin-left: 260px;
+  padding: 60px; /* Aire prolijo alrededor */
+  width: calc(100% - 260px);
+}
+
+header { margin-bottom: 40px; }
+header h2 { margin: 0; font-size: 2rem; font-weight: 800; color: var(--text-main); }
+header p { color: var(--text-muted); margin-top: 5px; font-weight: 600; }
+
+/* --- 📊 DASHBOARD CARDS IMPACTANTES (RESTABLECIDO al 100% de image_54d19d.png) --- */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 40px; }
+
+.stat-card {
+  background: white;
+  padding: 35px; /* Más acolchado para impacto */
+  border-radius: 25px; /* Tarjetas muy redondeadas */
+  box-shadow: var(--shadow-main);
+  border-left: 10px solid var(--primary); /* Borde de color grueso */
+}
+
+.stat-card h4 {
+  margin: 0; color: var(--text-muted); text-transform: uppercase;
+  font-size: 0.8rem; letter-spacing: 1px;
+}
+
+/* ✅ CORRECCIÓN CRUCIAL: NÚMEROS GIGANTES E IMPACTANTES (image_54d19d.png) */
+.stat-card .val {
+  font-size: 3.5rem; /* Números muy grandes de vuelta */
+  font-weight: 900; /* Extra gruesos */
+  display: block; margin-top: 15px;
+}
+
+/* --- 📋 CONTENEDORES Y TABLAS (RESTAURADO EL VOLUMEN DE image_54d15f.png) --- */
+/* Las tablas y formularios vuelven a estar dentro de "Cajas Blancas" flotantes */
+.table-container, .form-container {
+  background: white;
+  padding: 40px; /* Aire interno generoso */
+  border-radius: 25px; /* Bordes muy redondeados */
+  box-shadow: var(--shadow-main);
+  margin-bottom: 30px;
+}
+
+.split-view {
+  display: flex; gap: 30px; align-items: flex-start;
+}
+
+.custom-table { width: 100%; border-collapse: collapse; }
+.custom-table th { text-align: left; padding: 15px; color: #a0aec0; border-bottom: 2px solid #f4f7fe; font-weight: 600; }
+.custom-table td { padding: 20px 15px; border-bottom: 1px solid #f4f7fe; }
+
+/* Status Pills */
+.status-pill { padding: 6px 15px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; background: #edf2f7; color: #4a5568; }
+.status-pill.PRESENTE { background: #c6f6d5; color: #22543d; }
+.status-pill.AUSENTE { background: #fed7d7; color: #822727; }
+
+/* Acciones en Tabla */
+.actions-cell { display: flex; gap: 12px; }
+.btn-icon { background: #f8fafc; border: 1px solid #edf2f7; padding: 10px 15px; border-radius: 12px; cursor: pointer; transition: 0.2s; font-size: 1.1rem; }
+.btn-icon:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 5px 10px rgba(0,0,0,0.05); }
+
+/* --- 📝 FORMULARIOS DE REGISTRO (CON AIRE) --- */
+.web-form { display: flex; flex-direction: column; gap: 20px; }
+.web-form label { font-weight: bold; color: var(--text-main); margin-bottom: -10px; }
+
+.web-input, select {
+  width: 100%; padding: 15px; border: 1px solid #edf2f7;
+  border-radius: 12px; background: #f8fafc; font-size: 1rem;
+}
+.web-input:focus { border-color: var(--primary); background: white; }
+
+.btn-save {
+  background: var(--primary); color: white; border: none; padding: 15px 30px;
+  border-radius: 12px; font-weight: bold; cursor: pointer; transition: 0.3s;
+}
+.btn-save:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(98, 0, 238, 0.2); }
+
+/* --- ✨ MODALES (CON EFECTO FLOTANTE PROFUNDO) --- */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px);
+  display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+
+.modal-card {
+  background: white; padding: 50px; border-radius: 30px;
+  width: 90%; max-width: 450px; text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+  animation: modalPop 0.3s ease-out;
+}
+@keyframes modalPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.modal-card h3 { margin-top: 0; margin-bottom: 25px; color: var(--primary); font-size: 1.6rem; }
+
+.btn-cancel {
+  background: #f4f7fe; color: #718096; border: none;
+  padding: 15px; border-radius: 12px; font-weight: bold;
+  cursor: pointer; width: 100%; margin-top: 10px;
+}
+
+/* --- FILTROS Y BÚSQUEDA --- */
+.web-search { width: 100%; padding: 15px; border-radius: 15px; border: 1px solid #eee; margin-bottom: 20px; }
+.filter-bar { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 10px; }
+.chip { padding: 8px 15px; background: white; border: 1px solid #eee; border-radius: 20px; cursor: pointer; white-space: nowrap; }
+.chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+tfoot tr td {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- 📱 AJUSTES PARA MÓVIL --- */
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column; /* Apila sidebar y contenido */
+  }
+
+  /* Escondemos la sidebar por defecto en móvil */
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    z-index: 1000;
+    transition: 0.3s;
+  }
+
+  .sidebar.active {
+    left: 0; /* Se muestra cuando activamos el menú */
+  }
+
+  /* El contenido ocupa todo el ancho */
+  .main-view {
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  /* Grid de estadísticas: 1 sola columna en móvil */
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* MAGIA PARA TABLAS: 
+     Convertimos las filas en tarjetas individuales 
+  */
+  .custom-table thead {
+    display: none; /* Escondemos los encabezados */
+  }
+
+  .custom-table tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  .custom-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    padding: 8px 5px;
+    text-align: right;
+  }
+
+  /* Añadimos etiquetas a cada dato para saber qué es */
+  .custom-table td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: var(--primary);
+    text-align: left;
+  }
+}
